@@ -41,7 +41,7 @@ public class AiAssistantService {
     public AiAssistantService() {
         SimpleClientHttpRequestFactory factory = new SimpleClientHttpRequestFactory();
         factory.setConnectTimeout(Duration.ofSeconds(3));
-        factory.setReadTimeout(Duration.ofSeconds(12));
+        factory.setReadTimeout(Duration.ofSeconds(30));
         this.restClient = RestClient.builder().requestFactory(factory).build();
     }
 
@@ -109,7 +109,7 @@ public class AiAssistantService {
             requestBody.put("contents", List.of(Map.of("parts", List.of(Map.of("text", prompt.toString())))));
             requestBody.put("generationConfig", Map.of(
                     "temperature", 0.7,
-                    "maxOutputTokens", 512,
+                    "maxOutputTokens", 4096,
                     "candidateCount", 1
             ));
 
