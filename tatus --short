@@ -1,0 +1,5 @@
+ docker-compose.yml                                                   | 2 [32m+[m[31m-[m
+ services/ai-assistant-service/Dockerfile                             | 5 [32m++[m[31m---[m
+ .../java/com/swiftdrop/aiassistant/service/AiAssistantService.java   | 4 [32m++[m[31m--[m
+ services/ai-assistant-service/src/main/resources/application.yml     | 2 [32m+[m[31m-[m
+ 4 files changed, 6 insertions(+), 7 deletions(-)
