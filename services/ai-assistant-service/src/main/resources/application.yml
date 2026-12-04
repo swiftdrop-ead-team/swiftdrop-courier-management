@@ -41,3 +41,7 @@ logging:
 gemini:
   api.key: ${GEMINI_API_KEY:}
   model: ${GEMINI_MODEL:gemini-2.5-flash}
+
+services:
+  pricing:
+    url: ${PRICING_SERVICE_URL:http://pricing-service:8085}

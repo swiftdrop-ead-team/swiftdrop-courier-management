@@ -7,7 +7,7 @@ The live adapter is `frontend/src/features/delivery/service.ts`. It consumes the
 | Account profile | GET/PUT `/auth/profile`; email remains read-only |
 | Saved addresses | GET/PUT `/auth/addresses` (at most 20 unique entries) |
 | User access | PATCH `/admin/users/{id}` with short role names and status; self-demotion/deactivation blocked |
-| Pricing | POST `/pricing/calculate`; admin GET `/pricing/rules`, PUT `/pricing/rules/{tier}` |
+| Pricing | POST `/pricing/calculate`; authenticated GET `/pricing/rules/active`; admin GET `/pricing/rules`, PUT `/pricing/rules/{tier}` |
 | Customer/merchant deliveries | GET `/parcels/my-parcels?page=N&size=100`; collect all pages |
 | Admin deliveries | GET `/parcels`; join dispatch assignments for workload/state |
 | Fee estimate | POST `/parcels/estimate` using `CreateParcelRequest`; returns `{id,amount,currency,expiresAt}` |

@@ -18,6 +18,9 @@ import java.util.*;
 public class PricingRatesController {
  private final PricingRuleRepository rules;
  private final PricingStrategyRegistry strategies;
+ public record ActiveRate(ServiceType serviceType, BigDecimal baseFare, BigDecimal perKgRate,
+  BigDecimal perKmRate, BigDecimal baseWeightKg, Integer volumetricDivisor,
+  BigDecimal urgencyMultiplier, boolean active) {}
  public record Calculation(@NotNull @DecimalMin(value="0",inclusive=false) BigDecimal weightKg,
   @NotNull @DecimalMin(value="0",inclusive=false) BigDecimal lengthCm,
   @NotNull @DecimalMin(value="0",inclusive=false) BigDecimal widthCm,
@@ -38,6 +41,14 @@ public class PricingRatesController {
   var result=strategies.getStrategy(request.deliveryType()).calculate(context,rule);
   var fee=result.getSubtotalFare().add(request.isFragile()?new BigDecimal("75"):BigDecimal.ZERO).setScale(2,RoundingMode.HALF_UP);
   return Map.of("totalFee",fee,"currency","LKR");
+ }
+ @GetMapping("/rules/active") @PreAuthorize("isAuthenticated()")
+ public List<ActiveRate> activeRules() {
+  return rules.findByIsActiveTrue().stream()
+   .map(rule -> new ActiveRate(rule.getServiceType(), rule.getBaseFare(), rule.getPerKgRate(),
+    rule.getPerKmRate(), rule.getBaseWeightKg(), rule.getVolumetricDivisor(),
+    rule.getUrgencyMultiplier(), true))
+   .toList();
  }
  @GetMapping("/rules") @PreAuthorize("hasRole('ADMIN')")
  public List<PricingRule> rules() { return rules.findAll(); }
